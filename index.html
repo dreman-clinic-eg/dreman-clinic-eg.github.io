@@ -110,6 +110,28 @@ footer{text-align:center;font-size:.85rem;padding:20px;color:#557}
 <h2>فيديو من الغرفة</h2>
 <div class="box"><video controls playsinline preload="metadata" style="width:100%;border-radius:10px" src="room.mp4"></video></div>
 </section>
+<section id="book">
+<h2>احجز الآن</h2>
+<form class="box" id="bookForm" novalidate>
+<label>اسم ولي الأمر<input id="f_name" type="text" autocomplete="name" required></label>
+<label>رقم الهاتف<input id="f_phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label>
+<label>سن الطفل (بالسنوات)<input id="f_age" type="number" inputmode="decimal" min="0.5" max="18" step="0.5" required></label>
+<label>نوع الطفل<select id="f_gender" required><option value="">اختر</option><option value="ولد">ولد</option><option value="بنت">بنت</option></select></label>
+<p id="f_err" style="color:#b91c1c;margin-top:8px;display:none"></p>
+<button type="submit" class="btn wa" style="border:0;width:100%;margin:12px 0 0;cursor:pointer;font-family:inherit">إرسال طلب الحجز عبر واتساب</button>
+<p style="font-size:.85rem;margin-top:8px;color:#557">بعد الضغط يفتح واتساب برسالة جاهزة تراجعها وترسلها بنفسك. لا يتم حفظ بياناتك في الموقع.</p>
+</form>
+</section>
+<style>#bookForm label{display:block;font-weight:bold;margin-top:10px}#bookForm input,#bookForm select{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #9bbcb8;border-radius:10px;font:inherit;background:#fff}</style>
+<script>
+function buildBookingMessage(n,p,a,g){return "السلام عليكم، عايز أحجز ميعاد في العيادة.\nالاسم: "+n+"\nرقم الهاتف: "+p+"\nسن الطفل: "+a+" سنة\nنوع الطفل: "+g;}
+function buildBookingUrl(n,p,a,g){return "https://wa.me/201210110411?text="+encodeURIComponent(buildBookingMessage(n,p,a,g));}
+document.getElementById("bookForm").addEventListener("submit",function(e){e.preventDefault();
+var n=document.getElementById("f_name").value.trim(),p=document.getElementById("f_phone").value.trim(),a=document.getElementById("f_age").value.trim(),g=document.getElementById("f_gender").value,er=document.getElementById("f_err"),m="";
+if(n.length<2)m="من فضلك اكتب الاسم.";else if(!/^[+0-9\s-]{8,16}$/.test(p))m="من فضلك اكتب رقم هاتف صحيح.";else if(!a||isNaN(a)||+a<0.5||+a>18)m="من فضلك اكتب سن الطفل بشكل صحيح (من نصف سنة إلى 18 سنة).";else if(!g)m="من فضلك اختر نوع الطفل.";
+if(m){er.textContent=m;er.style.display="block";return;}
+er.style.display="none";window.location.href=buildBookingUrl(n,p,a,g);});
+</script>
 <section>
 <h2>مواعيد العيادة</h2>
 <div class="box">السبت والاثنين والأربعاء<br><b>من 7 مساءً إلى 11 مساءً</b><br>الحجز المسبق مطلوب.</div>
